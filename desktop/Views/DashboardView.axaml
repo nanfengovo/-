@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:StockBrain.Desktop.ViewModels"
+             x:Class="StockBrain.Desktop.Views.DashboardView">
+
+    <ScrollViewer>
+        <StackPanel Spacing="24" Margin="0,0,0,24">
+            <TextBlock Text="仪表盘" FontSize="28" FontWeight="Bold" Foreground="#111827"/>
+
+            <!-- Stats Cards -->
+            <WrapPanel>
+                <Border Classes="stat-card" Margin="0,0,16,0">
+                    <StackPanel>
+                        <TextBlock Text="自选股" FontSize="14" Foreground="#6B7280"/>
+                        <TextBlock Text="{Binding TotalStocks}" FontSize="32" FontWeight="Bold" Foreground="#3B82F6"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="stat-card" Margin="0,0,16,0">
+                    <StackPanel>
+                        <TextBlock Text="文章" FontSize="14" Foreground="#6B7280"/>
+                        <TextBlock Text="{Binding TotalArticles}" FontSize="32" FontWeight="Bold" Foreground="#10B981"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="stat-card" Margin="0,0,16,0">
+                    <StackPanel>
+                        <TextBlock Text="观点" FontSize="14" Foreground="#6B7280"/>
+                        <TextBlock Text="{Binding TotalInsights}" FontSize="32" FontWeight="Bold" Foreground="#8B5CF6"/>
+                    </StackPanel>
+                </Border>
+                <Border Classes="stat-card">
+                    <StackPanel>
+                        <TextBlock Text="交易" FontSize="14" Foreground="#6B7280"/>
+                        <TextBlock Text="{Binding TotalTrades}" FontSize="32" FontWeight="Bold" Foreground="#F59E0B"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+
+            <!-- Recent Articles -->
+            <Border Classes="section-card">
+                <StackPanel>
+                    <TextBlock Text="最近文章" FontSize="18" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,12"/>
+                    <ItemsControl ItemsSource="{Binding RecentArticles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12" Margin="0,0,0,8" CornerRadius="8" Background="#F3F4F6">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Medium" Foreground="#111827"/>
+                                        <TextBlock Text="{Binding Source}" FontSize="12" Foreground="#9CA3AF"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+
+    <UserControl.Styles>
+        <Style Selector="Border.stat-card">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="MinWidth" Value="180"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+        </Style>
+        <Style Selector="Border.section-card">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+        </Style>
+    </UserControl.Styles>
+</UserControl>

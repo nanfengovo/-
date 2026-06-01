@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:StockBrain.Desktop.ViewModels"
+             x:Class="StockBrain.Desktop.Views.InsightsView">
+
+    <StackPanel Spacing="16">
+        <DockPanel>
+            <TextBlock Text="观点库" FontSize="28" FontWeight="Bold" Foreground="#111827" DockPanel.Dock="Left"/>
+            <Button Content="+ 新观点" HorizontalAlignment="Right" Classes="primary-button"/>
+        </DockPanel>
+
+        <Border Classes="list-card">
+            <DataGrid ItemsSource="{Binding Insights}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      Background="White"
+                      Foreground="#111827"
+                      BorderThickness="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="标题" Binding="{Binding Title}" Width="*"/>
+                    <DataGridTextColumn Header="信心" Binding="{Binding Confidence}" Width="80"/>
+                    <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="100"/>
+                    <DataGridTextColumn Header="验证" Binding="{Binding Verification}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </StackPanel>
+
+    <UserControl.Styles>
+        <Style Selector="Button.primary-button">
+            <Setter Property="Background" Value="#3B82F6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Border.list-card">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+    </UserControl.Styles>
+</UserControl>

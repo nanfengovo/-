@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StockBrain.API/StockBrain.API.csproj" />
+    <Project Path="src/StockBrain.Application/StockBrain.Application.csproj" />
+    <Project Path="src/StockBrain.Domain/StockBrain.Domain.csproj" />
+    <Project Path="src/StockBrain.Infrastructure/StockBrain.Infrastructure.csproj" />
+  </Folder>
+</Solution>

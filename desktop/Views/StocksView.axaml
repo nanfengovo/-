@@ -1,0 +1,43 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:StockBrain.Desktop.ViewModels"
+             x:Class="StockBrain.Desktop.Views.StocksView">
+
+    <StackPanel Spacing="16">
+        <DockPanel>
+            <TextBlock Text="自选股" FontSize="28" FontWeight="Bold" Foreground="#111827" DockPanel.Dock="Left"/>
+            <Button Content="+ 添加股票" HorizontalAlignment="Right" Classes="primary-button"/>
+        </DockPanel>
+
+        <Border Classes="list-card">
+            <DataGrid ItemsSource="{Binding Stocks}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      Background="White"
+                      Foreground="#111827"
+                      BorderThickness="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="代码" Binding="{Binding Ticker}" Width="100"/>
+                    <DataGridTextColumn Header="名称" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="行业" Binding="{Binding Sector}" Width="150"/>
+                    <DataGridTextColumn Header="交易所" Binding="{Binding Exchange}" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </StackPanel>
+
+    <UserControl.Styles>
+        <Style Selector="Button.primary-button">
+            <Setter Property="Background" Value="#3B82F6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Border.list-card">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+    </UserControl.Styles>
+</UserControl>

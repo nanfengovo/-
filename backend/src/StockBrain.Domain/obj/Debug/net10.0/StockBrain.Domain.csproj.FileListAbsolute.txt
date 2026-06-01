@@ -1,0 +1,11 @@
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\bin\Debug\net10.0\StockBrain.Domain.deps.json
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\bin\Debug\net10.0\StockBrain.Domain.dll
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\bin\Debug\net10.0\StockBrain.Domain.pdb
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\obj\Debug\net10.0\StockBrain.Domain.GeneratedMSBuildEditorConfig.editorconfig
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\obj\Debug\net10.0\StockBrain.Domain.AssemblyInfoInputs.cache
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\obj\Debug\net10.0\StockBrain.Domain.AssemblyInfo.cs
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\obj\Debug\net10.0\StockBrain.Domain.csproj.CoreCompileInputs.cache
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\obj\Debug\net10.0\StockBrain.Domain.dll
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\obj\Debug\net10.0\refint\StockBrain.Domain.dll
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\obj\Debug\net10.0\StockBrain.Domain.pdb
+E:\Code\VibeCoding\交易记录和分析桌面版\backend\src\StockBrain.Domain\obj\Debug\net10.0\ref\StockBrain.Domain.dll

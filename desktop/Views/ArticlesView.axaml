@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:StockBrain.Desktop.ViewModels"
+             x:Class="StockBrain.Desktop.Views.ArticlesView">
+
+    <StackPanel Spacing="16">
+        <DockPanel>
+            <TextBlock Text="信息采集" FontSize="28" FontWeight="Bold" Foreground="#111827" DockPanel.Dock="Left"/>
+            <Button Content="+ 添加文章" HorizontalAlignment="Right" Classes="primary-button"/>
+        </DockPanel>
+
+        <TextBox PlaceholderText="搜索文章..." Text="{Binding SearchText}" Margin="0,0,0,8"
+                 Background="White" Foreground="#111827" BorderBrush="#D1D5DB"/>
+
+        <Border Classes="list-card">
+            <DataGrid ItemsSource="{Binding Articles}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      Background="White"
+                      Foreground="#111827"
+                      BorderThickness="0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="标题" Binding="{Binding Title}" Width="*"/>
+                    <DataGridTextColumn Header="来源" Binding="{Binding Source}" Width="120"/>
+                    <DataGridTextColumn Header="类型" Binding="{Binding Type}" Width="80"/>
+                    <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </StackPanel>
+
+    <UserControl.Styles>
+        <Style Selector="Button.primary-button">
+            <Setter Property="Background" Value="#3B82F6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Border.list-card">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+    </UserControl.Styles>
+</UserControl>

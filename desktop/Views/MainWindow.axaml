@@ -1,0 +1,55 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:StockBrain.Desktop.ViewModels"
+        x:Class="StockBrain.Desktop.Views.MainWindow"
+        Title="StockBrain"
+        Width="1200" Height="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Grid ColumnDefinitions="220,*">
+        <!-- Sidebar Navigation -->
+        <Border Grid.Column="0" Background="#1E293B" Padding="16">
+            <StackPanel Spacing="4">
+                <TextBlock Text="StockBrain" FontSize="24" FontWeight="Bold" Foreground="White" Margin="0,0,0,24"/>
+
+                <Button Classes="nav-button" Content="📊 仪表盘" Click="OnDashboardClick"/>
+                <Button Classes="nav-button" Content="📰 信息采集" Click="OnArticlesClick"/>
+                <Button Classes="nav-button" Content="📈 自选股" Click="OnStocksClick"/>
+                <Button Classes="nav-button" Content="💰 交易日志" Click="OnTradesClick"/>
+                <Button Classes="nav-button" Content="💡 观点库" Click="OnInsightsClick"/>
+                <Button Classes="nav-button" Content="📝 知识库" Click="OnNotesClick"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Border Grid.Column="1" Background="#F8FAFC" Padding="24">
+            <ContentControl Content="{Binding CurrentView}"/>
+        </Border>
+    </Grid>
+
+    <Window.Styles>
+        <Style Selector="Button.nav-button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+        </Style>
+        <Style Selector="Button.nav-button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#334155"/>
+        </Style>
+        <Style Selector="Button.nav-button:pointerover">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.nav-button:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#475569"/>
+        </Style>
+    </Window.Styles>
+</Window>
